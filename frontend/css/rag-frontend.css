@@ -58,17 +58,17 @@ html[data-rt-theme="light"] .rag-container {
 }
 
 /* --- Container --- */
+/* Sits straight on the page, lined up with the page header: no panel
+   behind the grid. */
 .rag-container {
     max-width: 100%;
-    margin: 0 clamp(16px, 4vw, 40px);
-    padding: 32px var(--rag-pad-x) 48px;
+    margin: 0;
+    padding: 0 0 48px;
     font-family: var(--rag-font-stack);
-    background: var(--rag-bg-deep);
     color: var(--rag-text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     line-height: 1.5;
-    border-radius: var(--rag-radius-large);
 }
 
 .rag-container *,
@@ -439,7 +439,7 @@ white-space: nowrap;
 }
 
 .rag-affiliates-shared-code {
-    font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+    font-family: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
     color: var(--rag-text-heading);
 }
 
@@ -773,7 +773,7 @@ a.rag-card:focus-visible {
 }
 
 .rag-card-code-value {
-    font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+    font-family: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
     color: var(--rag-text-secondary);
 }
 
@@ -918,8 +918,7 @@ a.rag-card:hover .rag-card-buy {
 @media (max-width: 480px) {
     .rag-container {
         --rag-pad-x: 12px;
-        margin: 0 12px;
-        padding: 24px var(--rag-pad-x) 40px;
+        padding: 0 0 40px;
     }
 
     .rag-header h1 {

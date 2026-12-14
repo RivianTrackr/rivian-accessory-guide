@@ -10,11 +10,11 @@
     --rag-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 
     /* Colors */
-    --rag-text-primary: #1d1d1f;
-    --rag-text-secondary: #6e6e73;
-    --rag-text-muted: #86868b;
-    --rag-action-primary: #0071e3;
-    --rag-action-hover: #0077ed;
+    --rag-text-primary: #1a1c20;
+    --rag-text-secondary: #53565c;
+    --rag-text-muted: #686b71;
+    --rag-action-primary: #fba919;
+    --rag-action-hover: #ffbe4a;
     --rag-success: #34c759;
     --rag-success-light: #d1f4e0;
     --rag-success-text: #0a5e2a;
@@ -25,10 +25,10 @@
     --rag-warning-text: #856404;
     --rag-info-bg: #dbeafe;
     --rag-info-text: #1e40af;
-    --rag-border: #d2d2d7;
-    --rag-bg-light: #f5f5f7;
-    --rag-bg-hover: #e8e8ed;
-    --rag-divider: #f5f5f7;
+    --rag-border: #e3e0d9;
+    --rag-bg-light: #f6f5f2;
+    --rag-bg-hover: #eeece7;
+    --rag-divider: #f6f5f2;
     --rag-white: #ffffff;
 
     /* Spacing */
@@ -85,7 +85,7 @@
     padding: 8px 16px;
     font-size: 14px;
     font-weight: 500;
-    color: var(--rag-white);
+    color: #15130e;
     background: var(--rag-action-primary);
     border: none;
     border-radius: var(--rag-radius-input);
@@ -97,7 +97,7 @@
 .rag-page-title-action:hover,
 .rag-page-title-action:focus {
     background: var(--rag-action-hover);
-    color: var(--rag-white);
+    color: #15130e;
 }
 
 /* ==========================================================================
@@ -210,7 +210,7 @@
 .rag-wrap select:focus,
 .rag-wrap textarea:focus {
     border-color: var(--rag-action-primary);
-    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.1);
+    box-shadow: 0 0 0 3px rgba(251, 169, 25, 0.1);
 }
 
 .rag-input-wide {
@@ -273,13 +273,13 @@
 
 .rag-btn-primary {
     background: var(--rag-action-primary);
-    color: var(--rag-white);
+    color: #15130e;
 }
 
 .rag-btn-primary:hover,
 .rag-btn-primary:focus {
     background: var(--rag-action-hover);
-    color: var(--rag-white);
+    color: #15130e;
 }
 
 .rag-btn-secondary {
@@ -499,7 +499,7 @@
 }
 
 .rag-mini-list-name a {
-    color: var(--rag-action-primary);
+    color: #8a5800;
     text-decoration: none;
 }
 
@@ -560,6 +560,7 @@
     background: var(--rag-action-primary);
     transition: width 0.6s ease;
     min-width: 2px;
+	color: #15130e;
 }
 
 .rag-bar-count {
@@ -652,13 +653,13 @@
 }
 
 .rag-table .column-primary strong a {
-    color: var(--rag-action-primary);
+    color: #8a5800;
     text-decoration: none;
     font-weight: 600;
 }
 
 .rag-table .column-primary strong a:hover {
-    color: var(--rag-action-hover);
+    color: #6f4700;
     text-decoration: underline;
 }
 
@@ -681,7 +682,7 @@
 }
 
 .rag-table .row-actions a:hover {
-    color: var(--rag-action-primary);
+    color: #6f4700;
 }
 
 .rag-table .row-actions .delete a {
@@ -896,7 +897,7 @@
 }
 
 .rag-empty-state a {
-    color: var(--rag-action-primary);
+    color: #8a5800;
     text-decoration: none;
 }
 
@@ -932,7 +933,7 @@
    ========================================================================== */
 
 .rag-link-url {
-    color: var(--rag-action-primary);
+    color: #8a5800;
     text-decoration: none;
     font-size: 13px;
     word-break: break-all;
@@ -940,7 +941,7 @@
 
 .rag-link-url:hover {
     text-decoration: underline;
-    color: var(--rag-action-hover);
+    color: #6f4700;
 }
 
 .rag-link-empty {
