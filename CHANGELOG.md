@@ -9,6 +9,7 @@ All notable changes to the Rivian Accessory Guide plugin.
 - The Buy cue on each card drops its outbound arrow.
 - Admin screens use the tire guide admin palette (gold buttons with ink text, brass links) instead of Apple blue.
 - Mono text starts with `ui-monospace` so it doesn't fall back to Courier on iPhone.
+- The unfilled $ in a price tier is about 3:1 instead of 1.6:1, so it reads as dimmed rather than missing.
 
 ## 1.10.0 - 2026-11-25
 
