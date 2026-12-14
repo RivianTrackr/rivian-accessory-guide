@@ -2,6 +2,14 @@
 
 All notable changes to the Rivian Accessory Guide plugin.
 
+## 1.10.1 - 2026-12-14
+
+### Changed
+- The grid sits straight on the page, lined up with the page header, without the gray panel behind it.
+- The Buy cue on each card drops its outbound arrow.
+- Admin screens use the tire guide admin palette (gold buttons with ink text, brass links) instead of Apple blue.
+- Mono text starts with `ui-monospace` so it doesn't fall back to Courier on iPhone.
+
 ## 1.10.0 - 2026-11-25
 
 ### Changed

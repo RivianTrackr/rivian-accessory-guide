@@ -287,11 +287,7 @@ class RAG_Shortcode {
                             <?php endif; ?>
                         </div>
                         <?php if ( $has_link ) : ?>
-                            <span class="rag-card-buy" aria-hidden="true">Buy
-                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3.5 8.5l5-5M4.5 3.5h4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
+                            <span class="rag-card-buy" aria-hidden="true">Buy</span>
                         <?php endif; ?>
                     </div>
                 <?php endif; ?>
