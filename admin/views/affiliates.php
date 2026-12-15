@@ -46,7 +46,7 @@ $affiliates = RAG_Affiliates::get_all();
 	<?php endif; ?>
 
 	<div class="rag-page-header">
-		<h1 class="rag-page-title">Affiliate Links &amp; Codes</h1>
+		<h1 class="rag-page-title">Affiliate links &amp; codes</h1>
 	</div>
 
 	<div class="rag-edit-grid">
@@ -54,7 +54,7 @@ $affiliates = RAG_Affiliates::get_all();
 		<!-- Add / Edit Form -->
 		<div class="rag-card">
 			<div class="rag-card-header">
-				<h2><?php echo $editing_item ? 'Edit Affiliate Link' : 'Add Affiliate Link'; ?></h2>
+				<h2><?php echo $editing_item ? 'Edit affiliate link' : 'Add affiliate link'; ?></h2>
 				<p><?php echo $editing_item ? 'Update this link or code.' : 'Add a vendor link and/or discount code. These show in a panel at the top of your accessory guide so readers can find them without hunting.'; ?></p>
 			</div>
 			<div class="rag-card-body">
@@ -65,7 +65,7 @@ $affiliates = RAG_Affiliates::get_all();
 
 					<div class="rag-field-row">
 						<div class="rag-field-label-row">
-							<label class="rag-field-label" for="affiliate_name">Name <span class="rag-badge-required">Required</span></label>
+							<label class="rag-field-label" for="affiliate_name">Name</label>
 						</div>
 						<p class="rag-field-description">The vendor or brand this link or code is for.</p>
 						<input type="text" id="affiliate_name" name="affiliate_name" value="<?php echo esc_attr( $f['name'] ); ?>" required class="rag-input-wide" placeholder="e.g. Weathertech">
@@ -73,7 +73,7 @@ $affiliates = RAG_Affiliates::get_all();
 
 					<div class="rag-field-row">
 						<div class="rag-field-label-row">
-							<label class="rag-field-label" for="affiliate_url">Affiliate Link</label>
+							<label class="rag-field-label" for="affiliate_url">Affiliate link</label>
 						</div>
 						<p class="rag-field-description">Your tracked URL. Opens in a new tab with a "Shop" button.</p>
 						<input type="url" id="affiliate_url" name="affiliate_url" value="<?php echo esc_attr( $f['url'] ); ?>" class="rag-input-wide" placeholder="https://example.com/?ref=riviantrackr">
@@ -81,7 +81,7 @@ $affiliates = RAG_Affiliates::get_all();
 
 					<div class="rag-field-row">
 						<div class="rag-field-label-row">
-							<label class="rag-field-label" for="affiliate_code">Promo Code</label>
+							<label class="rag-field-label" for="affiliate_code">Promo code</label>
 						</div>
 						<p class="rag-field-description">Optional discount code. Readers get a one-click copy button.</p>
 						<input type="text" id="affiliate_code" name="affiliate_code" value="<?php echo esc_attr( $f['code'] ); ?>" class="rag-input-wide" placeholder="e.g. RIVIANTRACKR">
@@ -97,7 +97,7 @@ $affiliates = RAG_Affiliates::get_all();
 
 					<div class="rag-field-row">
 						<div class="rag-field-label-row">
-							<label class="rag-field-label" for="affiliate_order">Display Order</label>
+							<label class="rag-field-label" for="affiliate_order">Display order</label>
 						</div>
 						<p class="rag-field-description">Lower numbers appear first. Ties are sorted alphabetically.</p>
 						<input type="number" id="affiliate_order" name="affiliate_order" value="<?php echo esc_attr( $f['order'] ); ?>" min="0" class="rag-input-small">
@@ -105,7 +105,7 @@ $affiliates = RAG_Affiliates::get_all();
 
 					<div style="margin-top: 20px; display: flex; gap: 8px;">
 						<button type="submit" class="rag-btn rag-btn-primary">
-							<?php echo $editing_item ? 'Update Link' : 'Add Link'; ?>
+							<?php echo $editing_item ? 'Update link' : 'Add link'; ?>
 						</button>
 						<?php if ( $editing_item ) : ?>
 							<a href="<?php echo esc_url( admin_url( 'admin.php?page=rag-affiliates' ) ); ?>" class="rag-btn rag-btn-secondary">Cancel</a>
@@ -118,7 +118,7 @@ $affiliates = RAG_Affiliates::get_all();
 		<!-- Existing Links -->
 		<div class="rag-card">
 			<div class="rag-card-header">
-				<h2>Your Links &amp; Codes</h2>
+				<h2>Your links &amp; codes</h2>
 				<p><?php echo esc_html( count( $affiliates ) ); ?> <?php echo count( $affiliates ) !== 1 ? 'entries' : 'entry'; ?> total</p>
 			</div>
 

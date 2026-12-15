@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $editing_id  = isset( $_GET['id'] ) ? intval( $_GET['id'] ) : 0;
 $post        = $editing_id ? get_post( $editing_id ) : null;
 $is_edit     = (bool) $post && 'rivian_accessory' === ( $post->post_type ?? '' );
-$page_title  = $is_edit ? 'Edit Accessory' : 'Add New Accessory';
+$page_title  = $is_edit ? 'Edit accessory' : 'Add accessory';
 
 // Default values.
 $v = array(
@@ -100,7 +100,7 @@ $message = isset( $_GET['message'] ) ? sanitize_text_field( $_GET['message'] ) :
 				<div class="rag-card-body">
 					<div class="rag-field-row">
 						<div class="rag-field-label-row">
-							<label class="rag-field-label" for="accessory_title">Title <span class="rag-badge-required">Required</span></label>
+							<label class="rag-field-label" for="accessory_title">Title</label>
 						</div>
 						<input type="text" id="accessory_title" name="accessory_title" value="<?php echo esc_attr( $v['title'] ); ?>" required class="rag-input-wide">
 					</div>
@@ -120,15 +120,15 @@ $message = isset( $_GET['message'] ) ? sanitize_text_field( $_GET['message'] ) :
 					</div>
 					<div class="rag-field-row">
 						<div class="rag-field-label-row">
-							<label class="rag-field-label" for="price_tier">Price Range</label>
+							<label class="rag-field-label" for="price_tier">Price range</label>
 							</div>
 							<p class="rag-field-description">Approximate price tier, shown as a $&ndash;$$$$ badge on the card.</p>
 							<select id="price_tier" name="price_tier">
 								<option value="" <?php selected( $v['price_tier'], '' ); ?>>Not set</option>
-								<option value="1" <?php selected( $v['price_tier'], '1' ); ?>>$ &mdash; Budget (under $50)</option>
-								<option value="2" <?php selected( $v['price_tier'], '2' ); ?>>$$ &mdash; Moderate ($50&ndash;$150)</option>
-								<option value="3" <?php selected( $v['price_tier'], '3' ); ?>>$$$ &mdash; Premium ($150&ndash;$500)</option>
-								<option value="4" <?php selected( $v['price_tier'], '4' ); ?>>$$$$ &mdash; Splurge ($500+)</option>
+								<option value="1" <?php selected( $v['price_tier'], '1' ); ?>>$ &middot; Budget (under $50)</option>
+								<option value="2" <?php selected( $v['price_tier'], '2' ); ?>>$$ &middot; Moderate ($50&ndash;$150)</option>
+								<option value="3" <?php selected( $v['price_tier'], '3' ); ?>>$$$ &middot; Premium ($150&ndash;$500)</option>
+								<option value="4" <?php selected( $v['price_tier'], '4' ); ?>>$$$$ &middot; Splurge ($500+)</option>
 							</select>
 						</div>
 						<div class="rag-field-row">
@@ -166,12 +166,12 @@ $message = isset( $_GET['message'] ) ? sanitize_text_field( $_GET['message'] ) :
 			<!-- Media & Links -->
 			<div class="rag-card">
 				<div class="rag-card-header">
-					<h2>Media &amp; Links</h2>
+					<h2>Media &amp; links</h2>
 				</div>
 				<div class="rag-card-body">
 					<div class="rag-field-row">
 						<div class="rag-field-label-row">
-							<label class="rag-field-label">Featured Image</label>
+							<label class="rag-field-label">Featured image</label>
 						</div>
 						<div class="rag-image-picker">
 							<input type="hidden" id="featured_image_id" name="featured_image_id" value="<?php echo esc_attr( $thumbnail_id ); ?>">
@@ -182,7 +182,7 @@ $message = isset( $_GET['message'] ) ? sanitize_text_field( $_GET['message'] ) :
 							<?php endif; ?>
 							<div class="rag-image-picker-actions">
 								<button type="button" id="rag-select-image" class="rag-btn rag-btn-secondary">
-									<?php echo $thumbnail_url ? 'Change Image' : 'Select Image'; ?>
+									<?php echo $thumbnail_url ? 'Change image' : 'Select image'; ?>
 								</button>
 								<button type="button" id="rag-remove-image" class="rag-btn rag-btn-secondary" <?php echo $thumbnail_url ? '' : 'style="display:none;"'; ?>>Remove</button>
 							</div>
@@ -190,7 +190,7 @@ $message = isset( $_GET['message'] ) ? sanitize_text_field( $_GET['message'] ) :
 					</div>
 					<div class="rag-field-row">
 						<div class="rag-field-label-row">
-							<label class="rag-field-label" for="buy_link">Buy / Affiliate Link</label>
+							<label class="rag-field-label" for="buy_link">Buy / affiliate link</label>
 						</div>
 						<p class="rag-field-description">External URL where visitors can purchase this accessory.</p>
 						<input type="url" id="buy_link" name="buy_link" value="<?php echo esc_attr( $v['buy_link'] ); ?>" class="rag-input-wide" placeholder="https://example.com/product">
@@ -204,14 +204,14 @@ $message = isset( $_GET['message'] ) ? sanitize_text_field( $_GET['message'] ) :
 					</div>
 					<div class="rag-field-row">
 						<div class="rag-field-label-row">
-							<label class="rag-field-label" for="promo_code">Promo Code</label>
+							<label class="rag-field-label" for="promo_code">Promo code</label>
 						</div>
-						<p class="rag-field-description">Optional code visitors enter at checkout. Shown on the card next to the discount. For site-wide vendor codes, use <a href="<?php echo esc_url( admin_url( 'admin.php?page=rag-affiliates' ) ); ?>">Affiliate Links</a> instead.</p>
+						<p class="rag-field-description">Optional code visitors enter at checkout. Shown on the card next to the discount. For site-wide vendor codes, use <a href="<?php echo esc_url( admin_url( 'admin.php?page=rag-affiliates' ) ); ?>">Affiliate links</a> instead.</p>
 						<input type="text" id="promo_code" name="promo_code" value="<?php echo esc_attr( $v['promo_code'] ); ?>" class="rag-input-wide" placeholder="e.g. RIVIANTRACKR">
 					</div>
 					<div class="rag-field-row">
 						<div class="rag-field-label-row">
-							<label class="rag-field-label" for="menu_order">Display Order</label>
+							<label class="rag-field-label" for="menu_order">Display order</label>
 						</div>
 						<p class="rag-field-description">Lower numbers appear first. Accessories with the same order are sorted alphabetically.</p>
 						<input type="number" id="menu_order" name="menu_order" value="<?php echo esc_attr( $v['menu_order'] ); ?>" min="0" class="rag-input-small">
@@ -222,7 +222,7 @@ $message = isset( $_GET['message'] ) ? sanitize_text_field( $_GET['message'] ) :
 		</div>
 
 		<div class="rag-footer-actions">
-			<button type="submit" class="rag-btn rag-btn-primary"><?php echo $is_edit ? 'Update Accessory' : 'Add Accessory'; ?></button>
+			<button type="submit" class="rag-btn rag-btn-primary"><?php echo $is_edit ? 'Update accessory' : 'Add accessory'; ?></button>
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=rag-accessories' ) ); ?>" class="rag-btn rag-btn-secondary">Cancel</a>
 		</div>
 	</form>

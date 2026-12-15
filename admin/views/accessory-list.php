@@ -92,8 +92,8 @@ if ( is_wp_error( $vehicles ) ) {
 	<?php endif; ?>
 
 	<div class="rag-page-header">
-		<h1 class="rag-page-title">All Accessories</h1>
-		<a href="<?php echo esc_url( admin_url( 'admin.php?page=rag-accessory-edit' ) ); ?>" class="rag-page-title-action">Add New</a>
+		<h1 class="rag-page-title">All accessories</h1>
+		<a href="<?php echo esc_url( admin_url( 'admin.php?page=rag-accessory-edit' ) ); ?>" class="rag-page-title-action">Add new</a>
 	</div>
 
 	<!-- Search & Filters -->
@@ -102,13 +102,13 @@ if ( is_wp_error( $vehicles ) ) {
 		<div class="rag-search-box">
 			<input type="search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="Search accessories...">
 			<select name="filter_category">
-				<option value="">All Categories</option>
+				<option value="">All categories</option>
 				<?php foreach ( $categories as $cat ) : ?>
 					<option value="<?php echo esc_attr( $cat->term_id ); ?>" <?php selected( $filter_category, $cat->term_id ); ?>><?php echo esc_html( $cat->name ); ?></option>
 				<?php endforeach; ?>
 			</select>
 			<select name="filter_vehicle">
-				<option value="">All Vehicles</option>
+				<option value="">All vehicles</option>
 				<?php foreach ( $vehicles as $vehicle ) : ?>
 					<option value="<?php echo esc_attr( $vehicle->term_id ); ?>" <?php selected( $filter_vehicle, $vehicle->term_id ); ?>><?php echo esc_html( $vehicle->name ); ?></option>
 				<?php endforeach; ?>
@@ -130,7 +130,7 @@ if ( is_wp_error( $vehicles ) ) {
 			<div class="rag-tablenav rag-tablenav-top">
 				<div class="rag-bulk-actions">
 					<select name="rag_bulk_action">
-						<option value="">Bulk Actions</option>
+						<option value="">Bulk actions</option>
 						<option value="delete">Delete</option>
 					</select>
 					<button type="submit" class="rag-btn rag-btn-secondary">Apply</button>
@@ -161,7 +161,7 @@ if ( is_wp_error( $vehicles ) ) {
 							<th>Title</th>
 							<th>Category</th>
 							<th>Vehicles</th>
-							<th>Buy Link</th>
+							<th>Buy link</th>
 							<th>Date</th>
 						</tr>
 					</thead>

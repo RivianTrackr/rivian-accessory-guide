@@ -56,7 +56,7 @@ if ( is_wp_error( $vehicles ) ) {
 		<!-- Add / Edit Form -->
 		<div class="rag-card">
 			<div class="rag-card-header">
-				<h2><?php echo $editing_term ? 'Edit Vehicle' : 'Add New Vehicle'; ?></h2>
+				<h2><?php echo $editing_term ? 'Edit vehicle' : 'Add vehicle'; ?></h2>
 				<p><?php echo $editing_term ? 'Update this vehicle\'s details.' : 'Create a vehicle (e.g. R1T, R1S, R2) to tag your accessories.'; ?></p>
 			</div>
 			<div class="rag-card-body">
@@ -67,7 +67,7 @@ if ( is_wp_error( $vehicles ) ) {
 
 					<div class="rag-field-row">
 						<div class="rag-field-label-row">
-							<label class="rag-field-label" for="vehicle_name">Name <span class="rag-badge-required">Required</span></label>
+							<label class="rag-field-label" for="vehicle_name">Name</label>
 						</div>
 						<input type="text" id="vehicle_name" name="vehicle_name" value="<?php echo esc_attr( $editing_term ? $editing_term->name : '' ); ?>" required>
 					</div>
@@ -89,7 +89,7 @@ if ( is_wp_error( $vehicles ) ) {
 
 					<div style="margin-top: 20px; display: flex; gap: 8px;">
 						<button type="submit" class="rag-btn rag-btn-primary">
-							<?php echo $editing_term ? 'Update Vehicle' : 'Add Vehicle'; ?>
+							<?php echo $editing_term ? 'Update vehicle' : 'Add vehicle'; ?>
 						</button>
 						<?php if ( $editing_term ) : ?>
 							<a href="<?php echo esc_url( admin_url( 'admin.php?page=rag-vehicles' ) ); ?>" class="rag-btn rag-btn-secondary">Cancel</a>
@@ -102,7 +102,7 @@ if ( is_wp_error( $vehicles ) ) {
 		<!-- Existing Vehicles -->
 		<div class="rag-card">
 			<div class="rag-card-header">
-				<h2>Existing Vehicles</h2>
+				<h2>Existing vehicles</h2>
 				<p><?php echo esc_html( count( $vehicles ) ); ?> <?php echo count( $vehicles ) !== 1 ? 'vehicles' : 'vehicle'; ?> total</p>
 			</div>
 
