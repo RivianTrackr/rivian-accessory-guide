@@ -588,8 +588,6 @@
     font-size: 13px;
     font-weight: 500;
     color: var(--rag-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     text-align: left;
     white-space: nowrap;
     border: none;

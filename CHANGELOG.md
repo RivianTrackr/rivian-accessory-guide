@@ -2,6 +2,12 @@
 
 All notable changes to the Rivian Accessory Guide plugin.
 
+## 1.10.4 - 2026-12-15
+
+### Changed
+- Affiliate codes use the site's code chip: raised gray with a 1px line, 8px corners, 14px/700 mono code and a small "Copy" hint in 12px muted text, in place of the dashed gold chip and copy icon. Focus is the 2px `--rag-focus` ring.
+- Admin table headers in sentence case (no uppercase or tracking).
+
 ## 1.10.3 - 2026-12-15
 
 ### Changed

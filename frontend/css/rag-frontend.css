@@ -248,47 +248,50 @@ color: var(--rag-accent-text);
     flex-shrink: 0;
 }
 
-/* The code chip is the one loud element in each row. */
+/* The code chip is the copy button: raised gray, like every code chip on the site. */
 .rag-affiliate-code {
     min-height: 40px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     appearance: none;
     font-family: inherit;
-    padding: 6px 9px;
-    border: 1px dashed color-mix(in srgb, var(--rag-accent) 60%, var(--rag-border));
-    border-radius: 6px;
-    background: color-mix(in srgb, var(--rag-accent) 10%, transparent);
+    padding: 6px 12px;
+    border: 1px solid var(--rag-border);
+    border-radius: 8px;
+    background: var(--rag-bg-hover);
     color: var(--rag-text-heading);
     cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color 0.2s ease;
 }
 
-.rag-affiliate-code:hover,
+.rag-affiliate-code:hover {
+    border-color: var(--rag-control, var(--rag-border));
+}
+
 .rag-affiliate-code:focus-visible {
-    border-color: var(--rag-accent);
-    background: color-mix(in srgb, var(--rag-accent) 18%, transparent);
-    outline: none;
+    outline: 2px solid var(--rag-focus);
+    outline-offset: 2px;
 }
 
-/* Display codes in uppercase for consistency; the copy button still copies the exact stored text. */
+/* Codes are the one place uppercase is allowed; the button still copies the exact stored text. */
 .rag-affiliate-code-value {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.8rem;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 1px;
     text-transform: uppercase;
     user-select: all;
 }
 
-.rag-affiliate-copy-icon {
+.rag-affiliate-copy-hint {
+    font-size: 12px;
     color: var(--rag-text-muted);
-    transition: color 0.2s ease;
 }
 
-.rag-affiliate-code:hover .rag-affiliate-copy-icon {
-    color: var(--rag-accent-text);
+.rag-affiliate-code.is-copied .rag-affiliate-copy-hint,
+.rag-affiliate-code.is-failed .rag-affiliate-copy-hint {
+    display: none;
 }
 
 /* Feedback swaps in where the code sits, so nothing overlaps neighbours. */
