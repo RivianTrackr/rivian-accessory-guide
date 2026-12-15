@@ -2,6 +2,14 @@
 
 All notable changes to the Rivian Accessory Guide plugin.
 
+## 1.10.2 - 2026-12-14
+
+### Changed
+- Admin pages use the full width like the tire guide admin, instead of a narrow centered column.
+- Admin labels, headings, buttons and menu entries are in sentence case ("Add accessory", "Price range").
+- The red Required pills are gone. The fields are still required by the form.
+- Price tier choices read "$ · Budget (under $50)" instead of using em dashes.
+
 ## 1.10.1 - 2026-12-14
 
 ### Changed
