@@ -348,12 +348,10 @@
 .rag-badge-required {
     background: var(--rag-error-light);
     color: var(--rag-error-text);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     padding: 2px 8px;
     border-radius: var(--rag-radius-pill);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
 /* ==========================================================================
@@ -429,11 +427,9 @@
 }
 
 .rag-stat-label {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     color: var(--rag-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     margin-top: 6px;
 }
 
