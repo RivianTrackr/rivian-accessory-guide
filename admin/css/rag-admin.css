@@ -43,8 +43,8 @@
    ========================================================================== */
 
 .rag-wrap {
-    max-width: 1200px;
-    margin: 40px auto 20px;
+    max-width: 1600px;
+    margin: 32px auto 20px;
     padding: 0 20px;
     font-family: var(--rag-font-stack);
     color: var(--rag-text-primary);

@@ -90,15 +90,15 @@ $max_cat_count = ! empty( $cat_list ) ? $cat_list[0]['count'] : 1;
 <div class="rag-wrap">
 
 	<div class="rag-page-header">
-		<h1 class="rag-page-title">Accessory Guide</h1>
-		<a href="<?php echo esc_url( admin_url( 'admin.php?page=rag-accessory-edit' ) ); ?>" class="rag-page-title-action">Add New</a>
+		<h1 class="rag-page-title">Accessory guide</h1>
+		<a href="<?php echo esc_url( admin_url( 'admin.php?page=rag-accessory-edit' ) ); ?>" class="rag-page-title-action">Add new</a>
 	</div>
 
 	<!-- Stats Grid -->
 	<div class="rag-stats-grid">
 		<div class="rag-stat-card">
 			<div class="rag-stat-value"><?php echo esc_html( $total_published ); ?></div>
-			<div class="rag-stat-label">Total Accessories</div>
+			<div class="rag-stat-label">Total accessories</div>
 		</div>
 		<div class="rag-stat-card">
 			<div class="rag-stat-value"><?php echo esc_html( $total_categories ); ?></div>
@@ -110,11 +110,11 @@ $max_cat_count = ! empty( $cat_list ) ? $cat_list[0]['count'] : 1;
 		</div>
 		<div class="rag-stat-card">
 			<div class="rag-stat-value"><?php echo esc_html( $with_links ); ?></div>
-			<div class="rag-stat-label">With Buy Links</div>
+			<div class="rag-stat-label">With buy links</div>
 		</div>
 		<div class="rag-stat-card">
 			<div class="rag-stat-value"><?php echo esc_html( $without_images ); ?></div>
-			<div class="rag-stat-label">Missing Images</div>
+			<div class="rag-stat-label">Missing images</div>
 		</div>
 	</div>
 
@@ -124,7 +124,7 @@ $max_cat_count = ! empty( $cat_list ) ? $cat_list[0]['count'] : 1;
 		<!-- Recent Accessories -->
 		<div class="rag-card">
 			<div class="rag-card-header">
-				<h2>Recent Accessories</h2>
+				<h2>Recent accessories</h2>
 			</div>
 			<div class="rag-card-body">
 				<?php if ( empty( $recent ) ) : ?>

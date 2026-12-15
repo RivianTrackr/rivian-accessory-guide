@@ -53,7 +53,7 @@
 
                 $('#featured_image_id').val(attachment.id);
                 $('#rag-image-preview').attr('src', url).show();
-                $('#rag-select-image').text('Change Image');
+                $('#rag-select-image').text('Change image');
                 $('#rag-remove-image').show();
             });
 
@@ -64,7 +64,7 @@
             e.preventDefault();
             $('#featured_image_id').val('');
             $('#rag-image-preview').attr('src', '').hide();
-            $('#rag-select-image').text('Select Image');
+            $('#rag-select-image').text('Select image');
             $(this).hide();
         });
     });

@@ -30,7 +30,7 @@ class RAG_Admin {
 	 */
 	public function register_menu() {
 		$this->page_hooks[] = add_menu_page(
-			'Accessory Guide',
+			'Accessory guide',
 			'Accessories',
 			'manage_options',
 			'rag-dashboard',
@@ -50,8 +50,8 @@ class RAG_Admin {
 
 		$this->page_hooks[] = add_submenu_page(
 			'rag-dashboard',
-			'All Accessories',
-			'All Accessories',
+			'All accessories',
+			'All accessories',
 			'manage_options',
 			'rag-accessories',
 			array( $this, 'render_list' )
@@ -59,8 +59,8 @@ class RAG_Admin {
 
 		$this->page_hooks[] = add_submenu_page(
 			'rag-dashboard',
-			'Add New Accessory',
-			'Add New',
+			'Add accessory',
+			'Add new',
 			'manage_options',
 			'rag-accessory-edit',
 			array( $this, 'render_edit' )
@@ -86,8 +86,8 @@ class RAG_Admin {
 
 		$this->page_hooks[] = add_submenu_page(
 			'rag-dashboard',
-			'Affiliate Links & Codes',
-			'Affiliate Links',
+			'Affiliate links & codes',
+			'Affiliate links',
 			'manage_options',
 			'rag-affiliates',
 			array( $this, 'render_affiliates' )
