@@ -344,10 +344,7 @@ class RAG_Affiliates {
 								<button type="button" class="rag-affiliate-code" data-code="<?php echo esc_attr( $item['code'] ); ?>" aria-label="<?php echo esc_attr( 'Copy code ' . $item['code'] ); ?>" title="Copy code">
 									<span class="rag-affiliate-code-value"><?php echo esc_html( $item['code'] ); ?></span>
 									<span class="rag-affiliate-copied" aria-live="polite"></span>
-									<svg class="rag-affiliate-copy-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-										<rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-										<path d="M10.5 5.5V3.75A1.25 1.25 0 009.25 2.5h-5.5A1.25 1.25 0 002.5 3.75v5.5a1.25 1.25 0 001.25 1.25H5.5" stroke="currentColor" stroke-width="1.5"/>
-									</svg>
+									<span class="rag-affiliate-copy-hint" aria-hidden="true">Copy</span>
 								</button>
 							<?php endif; ?>
 							<?php if ( $has_url ) : ?>
