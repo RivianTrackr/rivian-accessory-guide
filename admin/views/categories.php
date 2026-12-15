@@ -56,7 +56,7 @@ if ( is_wp_error( $categories ) ) {
 		<!-- Add / Edit Form -->
 		<div class="rag-card">
 			<div class="rag-card-header">
-				<h2><?php echo $editing_term ? 'Edit Category' : 'Add New Category'; ?></h2>
+				<h2><?php echo $editing_term ? 'Edit category' : 'Add category'; ?></h2>
 				<p><?php echo $editing_term ? 'Update this category\'s details.' : 'Create a new category to organize your accessories.'; ?></p>
 			</div>
 			<div class="rag-card-body">
@@ -67,7 +67,7 @@ if ( is_wp_error( $categories ) ) {
 
 					<div class="rag-field-row">
 						<div class="rag-field-label-row">
-							<label class="rag-field-label" for="category_name">Name <span class="rag-badge-required">Required</span></label>
+							<label class="rag-field-label" for="category_name">Name</label>
 						</div>
 						<input type="text" id="category_name" name="category_name" value="<?php echo esc_attr( $editing_term ? $editing_term->name : '' ); ?>" required>
 					</div>
@@ -89,7 +89,7 @@ if ( is_wp_error( $categories ) ) {
 
 					<div style="margin-top: 20px; display: flex; gap: 8px;">
 						<button type="submit" class="rag-btn rag-btn-primary">
-							<?php echo $editing_term ? 'Update Category' : 'Add Category'; ?>
+							<?php echo $editing_term ? 'Update category' : 'Add category'; ?>
 						</button>
 						<?php if ( $editing_term ) : ?>
 							<a href="<?php echo esc_url( admin_url( 'admin.php?page=rag-categories' ) ); ?>" class="rag-btn rag-btn-secondary">Cancel</a>
@@ -102,7 +102,7 @@ if ( is_wp_error( $categories ) ) {
 		<!-- Existing Categories -->
 		<div class="rag-card">
 			<div class="rag-card-header">
-				<h2>Existing Categories</h2>
+				<h2>Existing categories</h2>
 				<p><?php echo esc_html( count( $categories ) ); ?> <?php echo count( $categories ) !== 1 ? 'categories' : 'category'; ?> total</p>
 			</div>
 
