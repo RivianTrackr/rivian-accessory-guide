@@ -18,6 +18,8 @@
     --rag-text-on-accent: var(--rtc-on-gold, #15130e);
     --rag-border: var(--rtc-line, #3a3e45);
     --rag-border-hover: var(--rtc-line-strong, #4e525a);
+    --rag-control: var(--rtc-control-line, #6b6f77);
+    --rag-focus: var(--rtc-focus, #fba919);
     --rag-divider: #24272d;
     --rag-accent-text: var(--rtc-accent-text, #fba919);
     --rag-accent-text-hover: var(--rtc-accent-text-hover, #ffbe4a);
@@ -39,6 +41,8 @@
    values that have no site token. */
 html[data-rt-theme="light"] .rag-container {
     --rag-bg-deep: var(--rtc-raised, #eeece7);
+    --rag-control: var(--rtc-control-line, #8a857b);
+    --rag-focus: var(--rtc-focus, #8a5800);
     --rag-bg-input: #ffffff;
     --rag-divider: #ebe8e2;
     --rag-shadow-pop: 0 8px 24px rgba(20, 18, 12, 0.08);
@@ -447,7 +451,7 @@ white-space: nowrap;
     font-weight: 500;
     color: var(--rag-text-heading);
     background: var(--rag-bg-primary);
-    border: 1px solid var(--rag-border-hover);
+    border: 1px solid var(--rag-control);
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -458,7 +462,7 @@ white-space: nowrap;
 }
 
 .rag-affiliates-toggle:focus-visible {
-    outline: 2px solid var(--rag-accent);
+    outline: 2px solid var(--rag-focus);
     outline-offset: 2px;
 }
 
@@ -528,7 +532,7 @@ white-space: nowrap;
 }
 
 .rag-filter-chip:focus-visible {
-    outline: 2px solid var(--rag-accent);
+    outline: 2px solid var(--rag-focus);
     outline-offset: 0;
 }
 
@@ -580,7 +584,7 @@ white-space: nowrap;
     line-height: 1;
     padding: 0 34px 0 12px;
     border-radius: 8px;
-    border: 1px solid var(--rag-border-hover);
+    border: 1px solid var(--rag-control);
     background-color: var(--rag-bg-primary);
     color: var(--rag-text-heading);
     cursor: pointer;
@@ -595,7 +599,7 @@ white-space: nowrap;
 }
 
 .rag-sort-select:focus-visible {
-    outline: 2px solid var(--rag-accent);
+    outline: 2px solid var(--rag-focus);
     outline-offset: 2px;
 }
 
@@ -630,7 +634,7 @@ a.rag-card:hover {
 }
 
 a.rag-card:focus-visible {
-    outline: 2px solid var(--rag-accent);
+    outline: 2px solid var(--rag-focus);
     outline-offset: 2px;
 }
 

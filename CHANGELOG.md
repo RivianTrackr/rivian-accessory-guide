@@ -5,6 +5,7 @@ All notable changes to the Rivian Accessory Guide plugin.
 ## 1.10.3 - 2026-12-15
 
 ### Changed
+- Sort menu and the partner stores button use the site's control border (`--rtc-control-line`, 3:1 in both modes), and focus rings use `--rtc-focus`: brass in light, gold in dark.
 - Colors come from the site's `--rtc-*` tokens, with the dark value as fallback, so a palette change on riviantrackr.com reaches the guide without a release. The light block keeps only the values with no site token (input, divider, filter track, selected filter, popover shadow).
 - Vehicle and category filters are 40px tall on phones (were 36px).
 - No text under 12px: the store count and offer notes were 11.5 to 11.8px.
