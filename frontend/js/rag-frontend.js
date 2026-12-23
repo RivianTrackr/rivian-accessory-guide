@@ -18,19 +18,45 @@ export function initCardLinks() {
 }
 
 /**
- * Wire up the filter pills (vehicle / category), the sort menu, and the live
- * result count.
+ * Lowercase, letters and digits only, single spaces. Keep in step with
+ * RAG_Search::normalize() in PHP.
+ */
+export function normalize(text) {
+    return String(text || '')
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, ' ')
+        .trim();
+}
+
+/**
+ * Query words, with a plural "s" dropped from words over three letters so
+ * "flaps" also finds "flap". Keep in step with RAG_Search::words().
+ */
+export function queryWords(query) {
+    return normalize(query)
+        .split(' ')
+        .filter(Boolean)
+        .map((word) => (word.length > 3 && word.endsWith('s') ? word.slice(0, -1) : word));
+}
+
+/**
+ * Wire up the search field, the filter pills (vehicle / category), the sort
+ * menu and the live result count.
  *
  * Each pill row is a `.rag-filter-bar` marked with `data-filter`
  * ("vehicle" | "category"); pills carry their value in `data-value`
- * ("all" clears that row). Filters combine with AND logic:
+ * ("all" clears that row). Search and filters combine with AND logic:
  *
+ *   - Search: every word appears in the card's `data-search` text (name,
+ *     store, category and vehicles).
  *   - Vehicle: matches when "all", the card lists the vehicle, or the card has
  *     no vehicles (universal).
  *   - Category: matches when "all" or the card's `data-category` list holds
  *     the selection ("uncategorized" for cards with no category).
  *
- * All cards sit in one `.rag-cards` grid; sorting reorders it in place.
+ * The state lives in the page address (?q=, ?vehicle=, ?category=, ?sort=)
+ * so a filtered view can be linked and shared. All cards sit in one
+ * `.rag-cards` grid; sorting reorders it in place.
  */
 export function initFilters() {
     const container = document.querySelector('.rag-container');
@@ -45,16 +71,22 @@ export function initFilters() {
 
     const bars = Array.from(container.querySelectorAll('.rag-filter-bar'));
     const sortSelect = container.querySelector('[data-sort]');
+    const searchInput = container.querySelector('[data-search]');
     const emptyMsg = container.querySelector('.rag-filter-empty');
+    const clearButton = container.querySelector('[data-clear]');
     const countNum = container.querySelector('.rag-count-num');
-    const state = { vehicle: 'all', category: 'all', sort: sortSelect ? sortSelect.value || 'newest' : 'newest' };
+    const shopLines = Array.from(container.querySelectorAll('[data-shop-links]'));
+
+    const DEFAULT_SORT = 'newest';
+    const sortValues = sortSelect ? Array.from(sortSelect.options).map((o) => o.value) : [];
+    const state = { q: '', vehicle: 'all', category: 'all', sort: DEFAULT_SORT };
 
     // Cards arrive newest first. "Featured" is the curated order in data-order;
     // every other sort starts from it, so ties keep the featured order.
     const position = (card) => parseInt(card.getAttribute('data-order'), 10) || 0;
     const featuredOrder = Array.from(grid.querySelectorAll('.rag-card')).sort((a, b) => position(a) - position(b));
 
-    const list = (card, attr) => (card.getAttribute(attr) || '').split(/\s+/).filter(Boolean);
+    const list = (el, attr) => (el.getAttribute(attr) || '').split(/\s+/).filter(Boolean);
 
     const sortCards = (cards) => {
         const tier = (card) => parseInt(card.getAttribute('data-price'), 10) || 0;
@@ -81,14 +113,42 @@ export function initFilters() {
         return sorted;
     };
 
+    const vehicleMatch = (el) => {
+        const vehicles = list(el, 'data-vehicles');
+        return state.vehicle === 'all' || vehicles.length === 0 || vehicles.includes(state.vehicle);
+    };
+
+    // Write the state into the address without adding history entries.
+    const syncUrl = () => {
+        if (!window.history || !window.history.replaceState) {
+            return;
+        }
+        const url = new URL(window.location.href);
+        const set = (key, value, fallback) => {
+            if (value && value !== fallback) {
+                url.searchParams.set(key, value);
+            } else {
+                url.searchParams.delete(key);
+            }
+        };
+        set('q', state.q.trim(), '');
+        set('vehicle', state.vehicle, 'all');
+        set('category', state.category, 'all');
+        set('sort', state.sort, DEFAULT_SORT);
+        if (url.href !== window.location.href) {
+            window.history.replaceState(window.history.state, '', url.href);
+        }
+    };
+
     const apply = () => {
+        const words = queryWords(state.q);
         let visibleCount = 0;
 
         sortCards(featuredOrder).forEach((card) => {
-            const vehicles = list(card, 'data-vehicles');
-            const vehMatch = state.vehicle === 'all' || vehicles.length === 0 || vehicles.includes(state.vehicle);
+            const text = card.getAttribute('data-search') || '';
+            const searchMatch = words.every((word) => text.includes(word));
             const catMatch = state.category === 'all' || list(card, 'data-category').includes(state.category);
-            const show = vehMatch && catMatch;
+            const show = searchMatch && vehicleMatch(card) && catMatch;
             card.hidden = !show;
             if (show) {
                 visibleCount += 1;
@@ -97,27 +157,78 @@ export function initFilters() {
             grid.appendChild(card);
         });
 
+        // Store-wide links follow the vehicle filter only. A separator shows
+        // before every visible link but the first.
+        shopLines.forEach((line) => {
+            let shown = 0;
+            line.querySelectorAll('.rag-more-link').forEach((link) => {
+                const show = vehicleMatch(link);
+                link.hidden = !show;
+                const sep = link.previousElementSibling;
+                if (sep && sep.classList.contains('rag-more-sep')) {
+                    sep.hidden = !show || shown === 0;
+                }
+                if (show) {
+                    shown += 1;
+                }
+            });
+            line.hidden = shown === 0;
+        });
+
         if (emptyMsg) {
             emptyMsg.hidden = visibleCount !== 0;
         }
         if (countNum) {
             countNum.textContent = String(visibleCount);
         }
+        syncUrl();
     };
+
+    const setChip = (bar, value) => {
+        const chips = Array.from(bar.querySelectorAll('.rag-filter-chip'));
+        const target = chips.find((c) => c.getAttribute('data-value') === value);
+        if (!target) {
+            return false;
+        }
+        chips.forEach((c) => {
+            const on = c === target;
+            c.classList.toggle('is-active', on);
+            c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        return true;
+    };
+
+    // Start from the address: ?q=, ?vehicle=, ?category=, ?sort=.
+    const params = new URLSearchParams(window.location.search);
+    bars.forEach((bar) => {
+        const type = bar.getAttribute('data-filter') || 'vehicle';
+        const value = (params.get(type) || '').toLowerCase();
+        if (value && setChip(bar, value)) {
+            state[type] = value;
+        }
+    });
+    const sortParam = params.get('sort');
+    if (sortSelect) {
+        if (sortParam && sortValues.includes(sortParam)) {
+            sortSelect.value = sortParam;
+        }
+        state.sort = sortSelect.value || DEFAULT_SORT;
+    }
+    if (searchInput) {
+        const q = params.get('q');
+        if (q !== null) {
+            searchInput.value = q;
+        }
+        state.q = searchInput.value || '';
+    }
 
     bars.forEach((bar) => {
         const type = bar.getAttribute('data-filter') || 'vehicle';
-        const chips = Array.from(bar.querySelectorAll('.rag-filter-chip'));
-
-        chips.forEach((chip) => {
+        bar.querySelectorAll('.rag-filter-chip').forEach((chip) => {
             chip.addEventListener('click', () => {
-                chips.forEach((c) => {
-                    c.classList.remove('is-active');
-                    c.setAttribute('aria-pressed', 'false');
-                });
-                chip.classList.add('is-active');
-                chip.setAttribute('aria-pressed', 'true');
-                state[type] = chip.getAttribute('data-value') || 'all';
+                const value = chip.getAttribute('data-value') || 'all';
+                setChip(bar, value);
+                state[type] = value;
                 apply();
             });
         });
@@ -125,8 +236,38 @@ export function initFilters() {
 
     if (sortSelect) {
         sortSelect.addEventListener('change', () => {
-            state.sort = sortSelect.value || 'newest';
+            state.sort = sortSelect.value || DEFAULT_SORT;
             apply();
+        });
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            state.q = searchInput.value;
+            apply();
+        });
+        searchInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && searchInput.value) {
+                searchInput.value = '';
+                state.q = '';
+                apply();
+            }
+        });
+    }
+
+    if (clearButton) {
+        clearButton.addEventListener('click', () => {
+            state.q = '';
+            state.vehicle = 'all';
+            state.category = 'all';
+            if (searchInput) {
+                searchInput.value = '';
+            }
+            bars.forEach((bar) => setChip(bar, 'all'));
+            apply();
+            if (searchInput) {
+                searchInput.focus();
+            }
         });
     }
 

@@ -2,6 +2,17 @@
 
 All notable changes to the Rivian Accessory Guide plugin.
 
+## 1.13.0 - 2026-12-23
+
+### Added
+- Search field above the filters: narrows the cards as you type, matching every word against the name, store, category and vehicles ("flaps" also finds "flap", "full size" finds "Full-Size"). Esc clears it.
+- Search, filters and sort live in the page address (`?q=`, `?vehicle=`, `?category=`, `?sort=`), so a filtered view can be linked and shared. Defaults are left out of the address.
+- Site search: when a search on the site matches guide products, the results page opens with one line, "N products in the accessory guide match this search. See them in the guide", linking to the guide with the search filled in. Hooked on Blocksy's `blocksy:archive:top` (works with no article results too), with `loop_start` as a fallback. The guide page is found by its shortcode; override with the `rag_guide_url` filter.
+
+### Changed
+- Whole-store links (an accessory with no category and no price range, like the Amazon shop links) sit in one line under the grid, "More on Amazon: R1S, R1T, R2", instead of cards. They follow the vehicle filter. The "Other" category pill is gone while every uncategorized item is a store link.
+- No matches now shows the empty state from the design system: a heading, one sentence and a "Clear search and filters" button.
+
 ## 1.12.0 - 2026-12-23
 
 ### Added
