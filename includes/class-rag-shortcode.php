@@ -206,6 +206,26 @@ class RAG_Shortcode {
     );
 
     /**
+     * Days an accessory shows the "New" label after it is published.
+     * Filter with `rag_new_days`; 0 turns the label off.
+     */
+    const NEW_DAYS = 30;
+
+    /**
+     * Whether an accessory was published within the "New" window.
+     *
+     * @param int $post_id Accessory post ID.
+     */
+    private static function is_new( $post_id ) {
+        $days = (int) apply_filters( 'rag_new_days', self::NEW_DAYS );
+        if ( $days <= 0 ) {
+            return false;
+        }
+        $published = (int) get_post_time( 'U', true, $post_id );
+        return $published > 0 && ( time() - $published ) < $days * DAY_IN_SECONDS;
+    }
+
+    /**
      * Render a single accessory card.
      *
      * Image on top, then category and discount, name, vendor and fit, price
@@ -249,6 +269,9 @@ class RAG_Shortcode {
         ?>
         <<?php echo $tag; ?> class="rag-card"<?php echo $link_attrs; ?> data-vehicles="<?php echo esc_attr( implode( ' ', wp_list_pluck( $vehicle_terms, 'slug' ) ) ); ?>" data-category="<?php echo esc_attr( implode( ' ', $category_slugs ) ); ?>" data-price="<?php echo esc_attr( $has_tier ? $price_tier : '' ); ?>" data-name="<?php echo esc_attr( $title ); ?>">
             <div class="rag-card-image">
+                <?php if ( self::is_new( $post_id ) ) : ?>
+                    <span class="rag-card-new">New</span>
+                <?php endif; ?>
                 <?php if ( has_post_thumbnail( $post_id ) ) : ?>
                     <?php
                     echo get_the_post_thumbnail( $post_id, 'medium_large', array(
