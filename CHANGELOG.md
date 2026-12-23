@@ -2,6 +2,11 @@
 
 All notable changes to the Rivian Accessory Guide plugin.
 
+## 1.11.0 - 2026-12-22
+
+### Added
+- Accessories published in the last 30 days show a small "New" label on the top left of the photo: 12px/600 in an ink chip (heading color fill, card color text), not gold, so the discount stays the card's one tinted pill. Change the window with the `rag_new_days` filter, or return 0 to turn the label off.
+
 ## 1.10.4 - 2026-12-15
 
 ### Changed
