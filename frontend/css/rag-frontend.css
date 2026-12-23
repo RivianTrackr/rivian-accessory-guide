@@ -28,6 +28,9 @@
     /* "New" chip sits on the light photo plate in both modes, so it stays an
        ink chip with light text: card fill here, heading fill in light. */
     --rag-new-bg: var(--rag-bg-primary);
+    --rag-input-bg: #3a3e45;
+    --rag-input-focus-bg: #1f2228;
+    --rag-input-line: transparent;
     --rag-new-text: var(--rag-text-heading);
     --rag-track: #1f2228;
     --rag-seg-active: #353a42;
@@ -55,6 +58,9 @@ html[data-rt-theme="light"] .rag-container {
     --rag-seg-active: #ffffff;
     --rag-seg-shadow: 0 1px 2px rgba(20, 18, 12, 0.1);
     --rag-new-bg: var(--rag-text-heading);
+    --rag-input-bg: #eeece7;
+    --rag-input-focus-bg: #eeece7;
+    --rag-input-line: var(--rag-control);
     --rag-new-text: var(--rag-bg-primary);
 }
 
@@ -496,37 +502,69 @@ white-space: nowrap;
     display: none;
 }
 
-/* --- Search field (Form spec: 44px, raised ground, 16px text) --- */
+/* --- Search field: the same field as the tire guide search (filled,
+   magnifier inside, 48px). Search runs as you type, so no button.
+   Selectors carry .rag-container so they outrank Blocksy's
+   input:is([type=search]) form styles. --- */
 .rag-search {
-    margin-bottom: 12px;
+    position: relative;
+    margin-bottom: 16px;
 }
 
-.rag-search-input {
+.rag-search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    color: var(--rag-text-muted);
+    pointer-events: none;
+}
+
+.rag-container .rag-search-input {
     display: block;
     width: 100%;
-    max-width: 480px;
-    min-height: 44px;
-    padding: 10px 12px;
+    height: 48px;
+    padding: 0 16px 0 44px;
     appearance: none;
     font-family: inherit;
-    font-size: 16px;
-    line-height: 1.4;
+    font-size: 15px;
+    font-weight: 500;
     color: var(--rag-text-heading);
-    background: var(--rag-bg-hover);
-    border: 1px solid var(--rag-control);
-    border-radius: 8px;
+    background: var(--rag-input-bg);
+    border: 2px solid var(--rag-input-line);
+    border-radius: 10px;
+    line-height: normal;
     box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.rag-search-input::placeholder {
+html[data-rt-theme="light"] .rag-container .rag-search-input {
+    border-width: 1px;
+}
+
+.rag-container .rag-search-input::placeholder {
     color: var(--rag-text-muted);
     opacity: 1;
 }
 
-.rag-search-input:focus-visible {
+.rag-container .rag-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.rag-container .rag-search-input:focus {
+    outline: none;
+    background: var(--rag-input-focus-bg);
     border-color: var(--rag-focus);
-    outline: 2px solid var(--rag-focus);
-    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--rag-focus);
+}
+
+@media (max-width: 600px) {
+    .rag-container .rag-search-input {
+        font-size: 16px;
+    }
 }
 
 /* --- Filters: vehicle and category pill rows --- */
