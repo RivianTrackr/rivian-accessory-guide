@@ -47,18 +47,24 @@ export function initFilters() {
     const sortSelect = container.querySelector('[data-sort]');
     const emptyMsg = container.querySelector('.rag-filter-empty');
     const countNum = container.querySelector('.rag-count-num');
-    const state = { vehicle: 'all', category: 'all', sort: 'default' };
+    const state = { vehicle: 'all', category: 'all', sort: sortSelect ? sortSelect.value || 'newest' : 'newest' };
 
-    // Remember the original card order so "Featured" can be restored.
-    const originalOrder = Array.from(grid.querySelectorAll('.rag-card'));
+    // Cards arrive newest first. "Featured" is the curated order in data-order;
+    // every other sort starts from it, so ties keep the featured order.
+    const position = (card) => parseInt(card.getAttribute('data-order'), 10) || 0;
+    const featuredOrder = Array.from(grid.querySelectorAll('.rag-card')).sort((a, b) => position(a) - position(b));
 
     const list = (card, attr) => (card.getAttribute(attr) || '').split(/\s+/).filter(Boolean);
 
     const sortCards = (cards) => {
         const tier = (card) => parseInt(card.getAttribute('data-price'), 10) || 0;
         const name = (card) => (card.getAttribute('data-name') || '').toLowerCase();
+        const added = (card) => parseInt(card.getAttribute('data-added'), 10) || 0;
         const sorted = cards.slice();
         switch (state.sort) {
+            case 'newest':
+                sorted.sort((a, b) => added(b) - added(a));
+                break;
             case 'price-asc':
                 // Untiered cards (0) sink to the bottom.
                 sorted.sort((a, b) => (tier(a) || Infinity) - (tier(b) || Infinity));
@@ -70,7 +76,7 @@ export function initFilters() {
                 sorted.sort((a, b) => name(a).localeCompare(name(b)));
                 break;
             default:
-                return cards; // Original order.
+                return cards; // Featured order.
         }
         return sorted;
     };
@@ -78,7 +84,7 @@ export function initFilters() {
     const apply = () => {
         let visibleCount = 0;
 
-        sortCards(originalOrder).forEach((card) => {
+        sortCards(featuredOrder).forEach((card) => {
             const vehicles = list(card, 'data-vehicles');
             const vehMatch = state.vehicle === 'all' || vehicles.length === 0 || vehicles.includes(state.vehicle);
             const catMatch = state.category === 'all' || list(card, 'data-category').includes(state.category);
@@ -119,7 +125,7 @@ export function initFilters() {
 
     if (sortSelect) {
         sortSelect.addEventListener('change', () => {
-            state.sort = sortSelect.value || 'default';
+            state.sort = sortSelect.value || 'newest';
             apply();
         });
     }

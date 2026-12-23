@@ -2,6 +2,11 @@
 
 All notable changes to the Rivian Accessory Guide plugin.
 
+## 1.12.0 - 2026-12-23
+
+### Added
+- "Newest" sort, now the default: most recently published first, ties in the featured order. Cards are rendered newest first on the server, so the order holds before the script runs. "Featured" keeps the curated order (categories by name, then menu order and title).
+
 ## 1.11.0 - 2026-12-22
 
 ### Added

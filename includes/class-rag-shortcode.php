@@ -131,6 +131,24 @@ class RAG_Shortcode {
             }
             $card_ids = array_keys( $card_ids );
 
+            // That is the "Featured" order. Cards render newest first (the
+            // default sort), each carrying its featured position and publish
+            // time so the sort menu can switch between them.
+            $featured_pos = array_flip( $card_ids );
+            $added        = array();
+            foreach ( $card_ids as $id ) {
+                $added[ $id ] = (int) get_post_time( 'U', true, $id );
+            }
+            usort(
+                $card_ids,
+                function ( $a, $b ) use ( $added, $featured_pos ) {
+                    if ( $added[ $a ] !== $added[ $b ] ) {
+                        return $added[ $b ] <=> $added[ $a ];
+                    }
+                    return $featured_pos[ $a ] <=> $featured_pos[ $b ];
+                }
+            );
+
             // Only worth showing a category filter when there is more than one bucket to choose from.
             $show_category_filter = ! empty( $categories ) && ( count( $categories ) > 1 || $has_uncategorized );
             ?>
@@ -169,6 +187,7 @@ class RAG_Shortcode {
                     <label class="rag-sort">
                         <span class="rag-sort-label">Sort</span>
                         <select class="rag-sort-select" data-sort>
+                            <option value="newest" selected>Newest</option>
                             <option value="default">Featured</option>
                             <option value="price-asc">Price: low to high</option>
                             <option value="price-desc">Price: high to low</option>
@@ -179,7 +198,7 @@ class RAG_Shortcode {
 
                 <div class="rag-cards">
                     <?php foreach ( $card_ids as $id ) : ?>
-                        <?php echo self::render_card( $id ); ?>
+                        <?php echo self::render_card( $id, $featured_pos[ $id ], $added[ $id ] ); ?>
                     <?php endforeach; ?>
                 </div>
             <?php else : ?>
@@ -231,7 +250,7 @@ class RAG_Shortcode {
      * Image on top, then category and discount, name, vendor and fit, price
      * tier with any promo code, and a Buy cue. The whole card is the link.
      */
-    private static function render_card( $post_id ) {
+    private static function render_card( $post_id, $featured_pos = 0, $added = 0 ) {
         $buy_link   = get_post_meta( $post_id, '_rag_buy_link', true );
         $vendor     = get_post_meta( $post_id, '_rag_vendor', true );
         $discount   = get_post_meta( $post_id, '_rag_discount', true );
@@ -267,7 +286,7 @@ class RAG_Shortcode {
 
         ob_start();
         ?>
-        <<?php echo $tag; ?> class="rag-card"<?php echo $link_attrs; ?> data-vehicles="<?php echo esc_attr( implode( ' ', wp_list_pluck( $vehicle_terms, 'slug' ) ) ); ?>" data-category="<?php echo esc_attr( implode( ' ', $category_slugs ) ); ?>" data-price="<?php echo esc_attr( $has_tier ? $price_tier : '' ); ?>" data-name="<?php echo esc_attr( $title ); ?>">
+        <<?php echo $tag; ?> class="rag-card"<?php echo $link_attrs; ?> data-vehicles="<?php echo esc_attr( implode( ' ', wp_list_pluck( $vehicle_terms, 'slug' ) ) ); ?>" data-category="<?php echo esc_attr( implode( ' ', $category_slugs ) ); ?>" data-price="<?php echo esc_attr( $has_tier ? $price_tier : '' ); ?>" data-name="<?php echo esc_attr( $title ); ?>" data-order="<?php echo esc_attr( (int) $featured_pos ); ?>" data-added="<?php echo esc_attr( (int) $added ); ?>">
             <div class="rag-card-image">
                 <?php if ( self::is_new( $post_id ) ) : ?>
                     <span class="rag-card-new">New</span>
