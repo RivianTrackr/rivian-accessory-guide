@@ -125,6 +125,15 @@ class RAG_Shortcode {
                     ),
                 ),
             ) );
+            // Whole-store links (no category, no price) go in a line under the
+            // grid instead of a card.
+            $shop_ids = array();
+            foreach ( $uncategorized_ids as $i => $id ) {
+                if ( RAG_Search::is_shop_link( $id ) ) {
+                    $shop_ids[] = $id;
+                    unset( $uncategorized_ids[ $i ] );
+                }
+            }
             $has_uncategorized = ! empty( $uncategorized_ids );
             foreach ( $uncategorized_ids as $id ) {
                 $card_ids[ $id ] = true;
@@ -152,6 +161,12 @@ class RAG_Shortcode {
             // Only worth showing a category filter when there is more than one bucket to choose from.
             $show_category_filter = ! empty( $categories ) && ( count( $categories ) > 1 || $has_uncategorized );
             ?>
+
+            <?php if ( ! empty( $card_ids ) ) : ?>
+                <div class="rag-search">
+                    <input type="search" class="rag-search-input" data-search placeholder="Search accessories" aria-label="Search accessories" autocomplete="off" enterkeyhint="search">
+                </div>
+            <?php endif; ?>
 
             <?php if ( ! empty( $vehicles ) || $show_category_filter ) : ?>
                 <div class="rag-filters">
@@ -201,11 +216,16 @@ class RAG_Shortcode {
                         <?php echo self::render_card( $id, $featured_pos[ $id ], $added[ $id ] ); ?>
                     <?php endforeach; ?>
                 </div>
+                <div class="rag-filter-empty" hidden>
+                    <p class="rag-filter-empty-title">No accessories match</p>
+                    <p class="rag-filter-empty-text">Try another word, or clear the search and filters.</p>
+                    <button type="button" class="rag-filter-empty-button" data-clear>Clear search and filters</button>
+                </div>
             <?php else : ?>
                 <p class="rag-empty">No accessories found.</p>
             <?php endif; ?>
 
-            <p class="rag-empty rag-filter-empty" hidden>No accessories match these filters.</p>
+            <?php echo self::render_shop_links( $shop_ids ); ?>
 
         </div>
         <?php
@@ -286,7 +306,7 @@ class RAG_Shortcode {
 
         ob_start();
         ?>
-        <<?php echo $tag; ?> class="rag-card"<?php echo $link_attrs; ?> data-vehicles="<?php echo esc_attr( implode( ' ', wp_list_pluck( $vehicle_terms, 'slug' ) ) ); ?>" data-category="<?php echo esc_attr( implode( ' ', $category_slugs ) ); ?>" data-price="<?php echo esc_attr( $has_tier ? $price_tier : '' ); ?>" data-name="<?php echo esc_attr( $title ); ?>" data-order="<?php echo esc_attr( (int) $featured_pos ); ?>" data-added="<?php echo esc_attr( (int) $added ); ?>">
+        <<?php echo $tag; ?> class="rag-card"<?php echo $link_attrs; ?> data-vehicles="<?php echo esc_attr( implode( ' ', wp_list_pluck( $vehicle_terms, 'slug' ) ) ); ?>" data-category="<?php echo esc_attr( implode( ' ', $category_slugs ) ); ?>" data-price="<?php echo esc_attr( $has_tier ? $price_tier : '' ); ?>" data-name="<?php echo esc_attr( $title ); ?>" data-search="<?php echo esc_attr( RAG_Search::card_text( $post_id ) ); ?>" data-order="<?php echo esc_attr( (int) $featured_pos ); ?>" data-added="<?php echo esc_attr( (int) $added ); ?>">
             <div class="rag-card-image">
                 <?php if ( self::is_new( $post_id ) ) : ?>
                     <span class="rag-card-new">New</span>
@@ -337,6 +357,53 @@ class RAG_Shortcode {
         </<?php echo $tag; ?>>
         <?php
         return ob_get_clean();
+    }
+
+    /**
+     * Whole-store links as one line under the grid, grouped by store and
+     * labeled by vehicle: "More on Amazon: R1S, R1T, R2". Links carry their
+     * vehicles so the vehicle filter can hide the ones that don't apply.
+     *
+     * @param int[] $ids Shop link post IDs.
+     */
+    private static function render_shop_links( $ids ) {
+        if ( empty( $ids ) ) {
+            return '';
+        }
+        $groups = array();
+        foreach ( $ids as $id ) {
+            $link = get_post_meta( $id, '_rag_buy_link', true );
+            if ( empty( $link ) ) {
+                continue;
+            }
+            $vendor   = get_post_meta( $id, '_rag_vendor', true );
+            $vehicles = wp_get_object_terms( $id, 'rivian_accessory_vehicle' );
+            $vehicles = is_wp_error( $vehicles ) ? array() : $vehicles;
+            $label    = empty( $vehicles ) ? get_the_title( $id ) : implode( ', ', wp_list_pluck( $vehicles, 'name' ) );
+            $groups[ $vendor ? $vendor : '' ][] = array(
+                'link'     => $link,
+                'label'    => $label,
+                'vehicles' => implode( ' ', wp_list_pluck( $vehicles, 'slug' ) ),
+            );
+        }
+        if ( empty( $groups ) ) {
+            return '';
+        }
+        ksort( $groups );
+
+        $out = '';
+        foreach ( $groups as $vendor => $links ) {
+            usort( $links, function ( $a, $b ) {
+                return strnatcasecmp( $a['label'], $b['label'] );
+            } );
+            $items = array();
+            foreach ( $links as $item ) {
+                $items[] = '<a class="rag-more-link" href="' . esc_url( $item['link'] ) . '" target="_blank" rel="noopener noreferrer sponsored" data-vehicles="' . esc_attr( $item['vehicles'] ) . '">' . esc_html( $item['label'] ) . '</a>';
+            }
+            $lead = '' === $vendor ? 'More to browse' : 'More on ' . $vendor;
+            $out .= '<p class="rag-more" data-shop-links>' . esc_html( $lead ) . ': <span class="rag-more-links">' . implode( '<span class="rag-more-sep">, </span>', $items ) . '</span></p>';
+        }
+        return $out;
     }
 
     /**

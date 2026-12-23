@@ -496,6 +496,39 @@ white-space: nowrap;
     display: none;
 }
 
+/* --- Search field (Form spec: 44px, raised ground, 16px text) --- */
+.rag-search {
+    margin-bottom: 12px;
+}
+
+.rag-search-input {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    min-height: 44px;
+    padding: 10px 12px;
+    appearance: none;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--rag-text-heading);
+    background: var(--rag-bg-hover);
+    border: 1px solid var(--rag-control);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.rag-search-input::placeholder {
+    color: var(--rag-text-muted);
+    opacity: 1;
+}
+
+.rag-search-input:focus-visible {
+    border-color: var(--rag-focus);
+    outline: 2px solid var(--rag-focus);
+    outline-offset: 2px;
+}
+
 /* --- Filters: vehicle and category pill rows --- */
 .rag-filters {
     display: flex;
@@ -832,6 +865,87 @@ a.rag-card:hover .rag-card-buy {
     font-size: 15px;
     padding: 40px 0;
     margin: 0;
+}
+
+/* No matches for the search and filters (Empty state spec). */
+.rag-filter-empty {
+    padding: 28px 20px;
+    text-align: center;
+    background: var(--rag-bg-primary);
+    border: 1px solid var(--rag-border);
+    border-radius: var(--rag-radius-card);
+}
+
+.rag-filter-empty[hidden] {
+    display: none;
+}
+
+.rag-filter-empty-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--rag-text-heading);
+}
+
+.rag-filter-empty-text {
+    margin: 6px 0 16px;
+    font-size: 14px;
+    color: var(--rag-text-secondary);
+}
+
+.rag-filter-empty-button {
+    height: 40px;
+    padding: 0 16px;
+    appearance: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--rag-text-heading);
+    background: var(--rag-bg-primary);
+    border: 1px solid var(--rag-control);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.rag-filter-empty-button:hover {
+    background: var(--rag-bg-hover);
+}
+
+.rag-filter-empty-button:focus-visible {
+    outline: 2px solid var(--rag-focus);
+    outline-offset: 2px;
+}
+
+/* Whole-store links under the grid: "More on Amazon: R1S, R1T, R2". */
+.rag-more {
+    margin: 20px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--rag-text-secondary);
+}
+
+.rag-more[hidden],
+.rag-more-link[hidden],
+.rag-more-sep[hidden] {
+    display: none;
+}
+
+.rag-more-link {
+    font-weight: 600;
+    color: var(--rag-accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.rag-more-link:hover {
+    color: var(--rag-accent-text-hover);
+}
+
+.rag-more-link:focus-visible {
+    outline: 2px solid var(--rag-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
 }
 
 /* --- Phone: two compact columns, pill rows scroll sideways --- */
