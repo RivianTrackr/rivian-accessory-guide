@@ -2,6 +2,11 @@
 
 All notable changes to the Rivian Accessory Guide plugin.
 
+## 1.13.1 - 2026-12-23
+
+### Fixed
+- The search field now looks like the tire guide search: filled, 48px, 10px corners, magnifier inside, the same light and dark fills. Blocksy's form styles (`input:is([type=search])`) outranked the plugin's rule, so the live field showed the theme's plain outlined box; the rules now carry `.rag-container`.
+
 ## 1.13.0 - 2026-12-23
 
 ### Added
