@@ -2,6 +2,11 @@
 
 All notable changes to the Rivian Accessory Guide plugin.
 
+## 1.13.2 - 2026-12-24
+
+### Changed
+- The search field is 16px, up from 15px, so iPhones don't zoom in when you tap it. The sort menu stays a 14px chip on desktop and goes to 16px on touch screens.
+
 ## 1.13.1 - 2026-12-23
 
 ### Fixed
