@@ -529,7 +529,7 @@ white-space: nowrap;
     padding: 0 16px 0 44px;
     appearance: none;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 500;
     color: var(--rag-text-heading);
     background: var(--rag-input-bg);
@@ -1115,4 +1115,9 @@ a.rag-card:hover .rag-card-buy {
     .rag-container *::after {
         transition: none !important;
     }
+}
+
+/* The sort menu is drawn as a 14px chip. On touch screens it goes to 16px so iOS doesn't zoom when it opens. */
+@media (pointer: coarse) {
+	.rag-sort-select { font-size: 16px; }
 }
