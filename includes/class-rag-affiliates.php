@@ -285,9 +285,6 @@ class RAG_Affiliates {
 						<?php if ( $has_url ) : ?>
 							<a class="rag-store-shop" href="<?php echo esc_url( $item['url'] ); ?>" target="_blank" rel="noopener noreferrer sponsored" aria-label="<?php echo esc_attr( 'Shop ' . $item['name'] ); ?>">
 								Shop
-								<svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-									<path d="M6.5 3.5H3.5a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V9.5M9.5 2.5h4v4M13.5 2.5L7.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-								</svg>
 							</a>
 						<?php endif; ?>
 					</div>
