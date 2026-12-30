@@ -366,8 +366,8 @@ export function initAffiliateToggle() {
 }
 
 /**
- * "Show codes" button on the one-line affiliate panel above the grid. Opens
- * the full partner list in place on every screen size.
+ * "Show codes" button on the partner store list under the grid. Opens the
+ * rows in place on every screen size.
  */
 export function initCompactAffiliates() {
     document.querySelectorAll('.rag-affiliates-toggle').forEach((button) => {

@@ -4,8 +4,8 @@
  *
  * Site-wide partner links and discount codes that are not tied to a single
  * accessory (e.g. "10% off everything at Vendor X with code TRACKR"). They
- * are stored in a single option and rendered as a panel at the top of the
- * accessory guide, or anywhere via the [rivian_affiliate_links] shortcode.
+ * are stored in a single option and rendered as a list under the
+ * accessory grid, or anywhere via the [rivian_affiliate_links] shortcode.
  *
  * @package Rivian_Accessory_Guide
  */
@@ -207,50 +207,91 @@ class RAG_Affiliates {
 	}
 
 	/**
-	 * Render the one-line panel used above the accessory grid: a summary and
-	 * a button that opens the full partner list in place.
+	 * Render the partner store list that sits under the accessory grid: a
+	 * heading, one line, and a button that opens plain rows of store, offer,
+	 * code and Shop link. Closed by default, since each card already shows
+	 * its own code.
 	 *
 	 * @param array $items Entries from get_all().
 	 * @return string
 	 */
-	public static function render_compact_panel( $items ) {
+	public static function render_store_list( $items ) {
 		if ( empty( $items ) ) {
 			return '';
 		}
 
 		$count   = count( $items );
 		$top     = self::shared_code( $items );
-		$list_id = 'rag-affiliate-list-' . wp_unique_id();
-		$title   = 1 === $count ? 'Codes and links for 1 partner store' : 'Codes and links for ' . $count . ' partner stores';
+		$uid     = wp_unique_id( 'rag-stores-' );
+		$stores  = 1 === $count ? '1 partner store' : $count . ' partner stores';
 
 		ob_start();
 		?>
-		<section class="rag-affiliates is-compact" aria-label="Affiliate links and codes">
-			<div class="rag-affiliates-bar">
-				<div class="rag-affiliates-heading">
-					<h2 class="rag-affiliates-title"><?php echo esc_html( $title ); ?></h2>
-					<p class="rag-affiliates-subtitle">
+		<section class="rag-stores" aria-labelledby="<?php echo esc_attr( $uid . '-title' ); ?>">
+			<div class="rag-stores-bar">
+				<div class="rag-stores-heading">
+					<h2 class="rag-stores-title" id="<?php echo esc_attr( $uid . '-title' ); ?>">Shopping a partner store directly?</h2>
+					<p class="rag-stores-text">
+						Codes and links for <?php echo esc_html( $stores ); ?>.
 						<?php if ( '' !== $top ) : ?>
-							Most take <span class="rag-affiliates-shared-code"><?php echo esc_html( $top ); ?></span> at checkout.
-						<?php else : ?>
-							Tap a code to copy it, then enter it at checkout.
+							Most take <span class="rag-stores-shared-code"><?php echo esc_html( $top ); ?></span> at checkout.
 						<?php endif; ?>
 					</p>
 				</div>
-				<button type="button" class="rag-affiliates-toggle" aria-expanded="false" aria-controls="<?php echo esc_attr( $list_id ); ?>">
-					<span class="rag-affiliates-toggle-label" data-closed="Show codes" data-open="Hide codes">Show codes</span>
-					<span class="rag-affiliates-toggle-short" data-closed="Show" data-open="Hide">Show</span>
+				<button type="button" class="rag-affiliates-toggle" aria-expanded="false" aria-controls="<?php echo esc_attr( $uid . '-list' ); ?>">
+					<span data-closed="Show codes" data-open="Hide codes">Show codes</span>
 					<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 						<path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 					</svg>
 				</button>
 			</div>
-			<ul class="rag-affiliate-list" id="<?php echo esc_attr( $list_id ); ?>" hidden>
+			<ul class="rag-store-list" id="<?php echo esc_attr( $uid . '-list' ); ?>" hidden>
 				<?php foreach ( $items as $item ) : ?>
-					<?php echo self::render_item( $item ); ?>
+					<?php echo self::render_store_row( $item ); ?>
 				<?php endforeach; ?>
 			</ul>
 		</section>
+		<?php
+		return ob_get_clean();
+	}
+
+	/**
+	 * One row of the store list: name and offer, then the code chip and a
+	 * labeled Shop link. Text wraps instead of being cut off.
+	 *
+	 * @param array $item Entry from get_all().
+	 * @return string
+	 */
+	private static function render_store_row( $item ) {
+		$has_code = '' !== $item['code'];
+		$has_url  = '' !== $item['url'];
+		$note     = '' !== $item['note'] ? $item['note'] : ( $has_code ? 'Use the code at checkout' : 'Affiliate link' );
+
+		ob_start();
+		?>
+				<li class="rag-store">
+					<div class="rag-store-info">
+						<span class="rag-store-name"><?php echo esc_html( $item['name'] ); ?></span>
+						<span class="rag-store-note"><?php echo esc_html( $note ); ?></span>
+					</div>
+					<div class="rag-store-actions">
+						<?php if ( $has_code ) : ?>
+							<button type="button" class="rag-affiliate-code" data-code="<?php echo esc_attr( $item['code'] ); ?>" aria-label="<?php echo esc_attr( 'Copy code ' . $item['code'] ); ?>">
+								<span class="rag-affiliate-code-value"><?php echo esc_html( $item['code'] ); ?></span>
+								<span class="rag-affiliate-copied" aria-live="polite"></span>
+								<span class="rag-affiliate-copy-hint" aria-hidden="true">Copy</span>
+							</button>
+						<?php endif; ?>
+						<?php if ( $has_url ) : ?>
+							<a class="rag-store-shop" href="<?php echo esc_url( $item['url'] ); ?>" target="_blank" rel="noopener noreferrer sponsored" aria-label="<?php echo esc_attr( 'Shop ' . $item['name'] ); ?>">
+								Shop
+								<svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+									<path d="M6.5 3.5H3.5a1 1 0 00-1 1v8a1 1 0 001 1h8a1 1 0 001-1V9.5M9.5 2.5h4v4M13.5 2.5L7.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+								</svg>
+							</a>
+						<?php endif; ?>
+					</div>
+				</li>
 		<?php
 		return ob_get_clean();
 	}
