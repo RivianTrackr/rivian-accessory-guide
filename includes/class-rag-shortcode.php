@@ -159,7 +159,7 @@ class RAG_Shortcode {
 
             <?php if ( ! empty( $card_ids ) ) : ?>
                 <div class="rag-search">
-                    <svg class="rag-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                    <svg class="rag-search-icon" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="64" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="208" cy="208" r="176"></circle><path d="M337 337 480 480"></path></svg>
                     <input type="search" class="rag-search-input" data-search placeholder="Search accessories" aria-label="Search accessories" autocomplete="off" enterkeyhint="search">
                 </div>
             <?php endif; ?>

@@ -2,6 +2,11 @@
 
 All notable changes to the Rivian Accessory Guide plugin.
 
+## 1.15.1 - 2026-12-29
+
+### Fixed
+- The magnifier in the search field was drawn about 12px wide. It is now 15px with the same line weight and position as the tire guide's.
+
 ## 1.15.0 - 2026-12-29
 
 Design system review fixes.

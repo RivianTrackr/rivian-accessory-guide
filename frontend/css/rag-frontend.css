@@ -599,10 +599,10 @@ white-space: nowrap;
 
 .rag-search-icon {
     position: absolute;
-    left: 16px;
+    left: 18px;
     top: 50%;
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     transform: translateY(-50%);
     color: var(--rag-text-muted);
     pointer-events: none;
