@@ -178,7 +178,7 @@ class RAG_Shortcode {
                     <?php endif; ?>
                     <?php if ( $show_category_filter ) : ?>
                         <div class="rag-filter-scroll">
-                            <div class="rag-filter-bar" data-filter="category" role="group" aria-label="Filter accessories by category">
+                            <div class="rag-filter-bar is-chips" data-filter="category" role="group" aria-label="Filter accessories by category">
                                 <button type="button" class="rag-filter-chip is-active" data-value="all" aria-pressed="true">All categories</button>
                                 <?php foreach ( $categories as $category ) : ?>
                                     <button type="button" class="rag-filter-chip" data-value="<?php echo esc_attr( $category->slug ); ?>" aria-pressed="false"><?php echo esc_html( $category->name ); ?></button>

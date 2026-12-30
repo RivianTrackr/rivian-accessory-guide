@@ -2,6 +2,18 @@
 
 All notable changes to the Rivian Accessory Guide plugin.
 
+## 1.15.0 - 2026-12-29
+
+Design system review fixes.
+
+### Changed
+- Vehicle filter is a gold segmented control (it changes what the list shows, like the tire guide's R1/R2 switch). Categories are filter chips: neutral pills with a gold tint when picked.
+- Card titles and the store line wrap instead of being cut off, so "(Gen 1)" and "(Gen 2)" stay visible on phones.
+- Price tiers, price ranges and the result count use the number style (mono).
+- Partner store list: heading at the 20px section size, Shop buttons without the outbound icon.
+- Cards are 16px apart on phones, the card Buy button uses the control edge color, and every hover runs 0.15s.
+- Local colors point at site tokens (`--rtc-gold-tint`, `--rtc-callout-line`, `--rtc-raised`, `--rtc-line`). Unused variables removed.
+
 ## 1.14.0 - 2026-12-29
 
 ### Changed

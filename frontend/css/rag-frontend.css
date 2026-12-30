@@ -10,7 +10,6 @@
     --rag-bg-primary: var(--rtc-card, #16191e);
     --rag-bg-deep: var(--rtc-deep, #121418);
     --rag-bg-hover: var(--rtc-raised, #1f2228);
-    --rag-bg-input: #3a3e45;
     --rag-text-primary: var(--rtc-text, #ece9e4);
     --rag-text-secondary: var(--rtc-text-2, #a6a39c);
     --rag-text-muted: var(--rtc-muted, #8f8c85);
@@ -20,24 +19,22 @@
     --rag-border-hover: var(--rtc-line-strong, #4e525a);
     --rag-control: var(--rtc-control-line, #6b6f77);
     --rag-focus: var(--rtc-focus, #fba919);
-    --rag-divider: #24272d;
+    --rag-gold-tint: var(--rtc-gold-tint, color-mix(in srgb, #fba919 15%, #121418));
+    --rag-callout-line: var(--rtc-callout-line, rgba(251, 169, 25, 0.4));
     --rag-accent-text: var(--rtc-accent-text, #fba919);
     --rag-accent-text-hover: var(--rtc-accent-text-hover, #ffbe4a);
-    --rag-shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.35);
     --rag-plate: var(--rtc-plate, #e4e1db);
     /* "New" chip sits on the light photo plate in both modes, so it stays an
        ink chip with light text: card fill here, heading fill in light. */
     --rag-new-bg: var(--rag-bg-primary);
-    --rag-input-bg: #3a3e45;
-    --rag-input-focus-bg: #1f2228;
+    /* Search fill per the Form spec: #3a3e45 in dark, raised in light. */
+    --rag-input-bg: var(--rtc-line, #3a3e45);
+    --rag-input-focus-bg: var(--rtc-raised, #1f2228);
     --rag-input-line: transparent;
     --rag-new-text: var(--rag-text-heading);
-    --rag-track: #1f2228;
-    --rag-seg-active: #353a42;
-    --rag-seg-shadow: none;
+    --rag-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --rag-pad-x: 20px;
     --rag-radius-card: 12px;
-    --rag-radius-large: 12px;
     --rag-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
         Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 }
@@ -50,16 +47,11 @@ html[data-rt-theme="light"] .rag-container {
     --rag-bg-deep: var(--rtc-raised, #eeece7);
     --rag-control: var(--rtc-control-line, #8a857b);
     --rag-focus: var(--rtc-focus, #8a5800);
-    --rag-bg-input: #ffffff;
-    --rag-divider: #ebe8e2;
-    --rag-shadow-pop: 0 8px 24px rgba(20, 18, 12, 0.08);
+    --rag-gold-tint: var(--rtc-gold-tint, color-mix(in srgb, #fba919 16%, #ffffff));
     --rag-plate: var(--rtc-plate, #f6f5f2);
-    --rag-track: #e3e0d9;
-    --rag-seg-active: #ffffff;
-    --rag-seg-shadow: 0 1px 2px rgba(20, 18, 12, 0.1);
     --rag-new-bg: var(--rag-text-heading);
-    --rag-input-bg: #eeece7;
-    --rag-input-focus-bg: #eeece7;
+    --rag-input-bg: var(--rtc-raised, #eeece7);
+    --rag-input-focus-bg: var(--rtc-raised, #eeece7);
     --rag-input-line: var(--rag-control);
     --rag-new-text: var(--rag-bg-primary);
 }
@@ -89,7 +81,7 @@ html[data-rt-theme="light"] .rag-container {
     text-align: center;
     margin-bottom: 32px;
     padding-bottom: 24px;
-    border-bottom: 1px solid var(--rag-divider);
+    border-bottom: 1px solid var(--rag-border);
 }
 
 .rag-header h1 {
@@ -202,7 +194,7 @@ color: var(--rag-accent-text);
     background: var(--rag-bg-deep);
     border: 1px solid var(--rag-border);
     border-radius: 8px;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.15s ease;
 }
 
 .rag-affiliate:hover {
@@ -274,7 +266,7 @@ color: var(--rag-accent-text);
     background: var(--rag-bg-hover);
     color: var(--rag-text-heading);
     cursor: pointer;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.15s ease;
 }
 
 .rag-affiliate-code:hover {
@@ -288,7 +280,7 @@ color: var(--rag-accent-text);
 
 /* Codes are the one place uppercase is allowed; the button still copies the exact stored text. */
 .rag-affiliate-code-value {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--rag-mono);
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -343,7 +335,7 @@ white-space: nowrap;
     border: 1px solid var(--rag-border);
     background: transparent;
     text-decoration: none;
-    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .rag-affiliate-link.is-labeled {
@@ -378,7 +370,7 @@ white-space: nowrap;
     border: 1px dashed var(--rag-border);
     border-radius: 8px;
     cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease;
+    transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .rag-affiliates-more:hover,
@@ -442,9 +434,10 @@ white-space: nowrap;
 
 .rag-container .rag-stores-title {
     margin: 0;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.3;
+    letter-spacing: normal;
     color: var(--rag-text-heading);
 }
 
@@ -456,7 +449,7 @@ white-space: nowrap;
 }
 
 .rag-stores-shared-code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--rag-mono);
     color: var(--rag-text-heading);
 }
 
@@ -490,7 +483,7 @@ white-space: nowrap;
 
 .rag-affiliates-toggle svg {
     color: var(--rag-text-secondary);
-    transition: transform 0.25s ease;
+    transition: transform 0.15s ease;
 }
 
 .rag-affiliates-toggle[aria-expanded="true"] svg {
@@ -549,7 +542,6 @@ white-space: nowrap;
 .rag-store-shop {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
     height: 40px;
     padding: 0 14px;
     font-size: 14px;
@@ -570,10 +562,6 @@ white-space: nowrap;
 .rag-store-shop:focus-visible {
     outline: 2px solid var(--rag-focus);
     outline-offset: 2px;
-}
-
-.rag-store-shop svg {
-    color: var(--rag-text-secondary);
 }
 
 @media (min-width: 900px) {
@@ -635,7 +623,7 @@ white-space: nowrap;
     border-radius: 10px;
     line-height: normal;
     box-sizing: border-box;
-    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 html[data-rt-theme="light"] .rag-container .rag-search-input {
@@ -669,7 +657,8 @@ html[data-rt-theme="light"] .rag-container .rag-search-input {
 .rag-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    align-items: center;
+    gap: 12px 16px;
     margin-bottom: 20px;
 }
 
@@ -678,11 +667,13 @@ html[data-rt-theme="light"] .rag-container .rag-search-input {
     max-width: 100%;
 }
 
+/* Vehicle: gold segmented control (it changes what the list shows, like the
+   tire guide's R1/R2 switch). The one gold fill in the filter area. */
 .rag-filter-bar {
     display: inline-flex;
     gap: 2px;
     padding: 4px;
-    background: var(--rag-track);
+    background: var(--rag-bg-deep);
     border: 1px solid var(--rag-border);
     border-radius: 10px;
 }
@@ -694,7 +685,7 @@ html[data-rt-theme="light"] .rag-container .rag-search-input {
     appearance: none;
     font-family: inherit;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1;
     white-space: nowrap;
     color: var(--rag-text-secondary);
@@ -702,7 +693,7 @@ html[data-rt-theme="light"] .rag-container .rag-search-input {
     border: 0;
     border-radius: 7px;
     cursor: pointer;
-    transition: color 0.15s ease, background-color 0.15s ease;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .rag-filter-chip:hover {
@@ -711,14 +702,40 @@ html[data-rt-theme="light"] .rag-container .rag-search-input {
 
 .rag-filter-chip:focus-visible {
     outline: 2px solid var(--rag-focus);
-    outline-offset: 0;
+    outline-offset: 2px;
+}
+
+.rag-filter-chip:active {
+    transform: scale(0.97);
 }
 
 .rag-filter-chip.is-active {
-    font-weight: 600;
-    color: var(--rag-text-heading);
-    background: var(--rag-seg-active);
-    box-shadow: var(--rag-seg-shadow);
+    color: var(--rag-text-on-accent);
+    background: var(--rag-accent);
+}
+
+/* Category: filter chips. Neutral pills, a quiet gold tint when pressed. */
+.rag-filter-bar.is-chips {
+    gap: 6px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+.rag-filter-bar.is-chips .rag-filter-chip {
+    border: 1px solid var(--rag-border);
+    border-radius: 999px;
+}
+
+.rag-filter-bar.is-chips .rag-filter-chip:hover {
+    border-color: var(--rag-border-hover);
+}
+
+.rag-filter-bar.is-chips .rag-filter-chip.is-active {
+    color: var(--rag-accent-text);
+    background: var(--rag-gold-tint);
+    border-color: var(--rag-callout-line);
 }
 
 /* --- Toolbar (result count + sort) --- */
@@ -738,6 +755,7 @@ html[data-rt-theme="light"] .rag-container .rag-search-input {
 }
 
 .rag-result-count .rag-count-num {
+    font-family: var(--rag-mono);
     font-weight: 600;
     color: var(--rag-text-heading);
 }
@@ -827,7 +845,7 @@ a.rag-card:focus-visible {
     overflow: hidden; /* Lets aspect-ratio hold against tall photos. */
     background: var(--rag-plate);
     border-bottom: 1px solid var(--rag-border);
-    color: #8f8c85;
+    color: var(--rag-text-muted);
 }
 
 /* "New" label on the photo for 30 days after publishing. Ink chip, not gold:
@@ -897,10 +915,7 @@ a.rag-card:focus-visible {
     font-weight: 600;
     line-height: 1.35;
     color: var(--rag-text-heading);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    text-wrap: balance;
 }
 
 .rag-card-meta {
@@ -908,9 +923,6 @@ a.rag-card:focus-visible {
     font-size: 13px;
     line-height: 1.45;
     color: var(--rag-text-secondary);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .rag-card-footer {
@@ -935,9 +947,10 @@ a.rag-card:focus-visible {
 }
 
 .rag-price-glyphs {
-    font-size: 18px;
+    font-family: var(--rag-mono);
+    font-size: 15px;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
     line-height: 1.3;
     white-space: nowrap;
 }
@@ -952,7 +965,8 @@ a.rag-card:focus-visible {
 }
 
 .rag-price-range {
-    font-size: 13px;
+    font-family: var(--rag-mono);
+    font-size: 12px;
     color: var(--rag-text-muted);
     white-space: nowrap;
 }
@@ -965,7 +979,7 @@ a.rag-card:focus-visible {
 }
 
 .rag-card-code-value {
-    font-family: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+    font-family: var(--rag-mono);
     color: var(--rag-text-secondary);
 }
 
@@ -981,7 +995,7 @@ a.rag-card:focus-visible {
     font-weight: 500;
     color: var(--rag-text-heading);
     background: var(--rag-bg-primary);
-    border: 1px solid var(--rag-border-hover);
+    border: 1px solid var(--rag-control);
     border-radius: 8px;
     transition: background-color 0.15s ease;
 }
@@ -1089,6 +1103,7 @@ a.rag-card:hover .rag-card-buy {
     .rag-filters {
         flex-direction: column;
         flex-wrap: nowrap;
+        align-items: stretch;
         gap: 8px;
         margin-bottom: 16px;
     }
@@ -1127,7 +1142,7 @@ a.rag-card:hover .rag-card-buy {
 
     .rag-cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        gap: 16px;
     }
 
     .rag-card-image {
@@ -1166,7 +1181,7 @@ a.rag-card:hover .rag-card-buy {
     }
 
     .rag-price-glyphs {
-        font-size: 16px;
+        font-size: 14px;
     }
 
     .rag-price-range {
