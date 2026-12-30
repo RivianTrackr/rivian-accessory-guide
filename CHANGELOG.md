@@ -2,6 +2,16 @@
 
 All notable changes to the Rivian Accessory Guide plugin.
 
+## 1.14.0 - 2026-12-29
+
+### Changed
+- Partner store codes moved from above the filters to under the grid, as "Shopping a partner store directly?", closed by default. Every card now shows its own code, so the products come first.
+- The list is plain rows with hairlines between them: store name, what the code gets you, the code chip (tap to copy) and a labeled Shop link. No letter badges, and names and offers wrap instead of being cut off. Two columns from 900px; on small phones the code and Shop drop under the name.
+- Stores already in the "More on …" line under the grid (Amazon) are left out of the list.
+
+### Removed
+- The one-line codes panel above the filters (`render_compact_panel`). `affiliates_layout="full"` still shows the full panel at the top, and `[rivian_affiliate_links]` is unchanged.
+
 ## 1.13.2 - 2026-12-24
 
 ### Changed

@@ -39,8 +39,7 @@ class RAG_Shortcode {
             'affiliates_layout'   => 'compact',
         ), $atts, 'rivian_accessories' );
 
-        // Site-wide affiliate links & promo codes, shown above the filters so
-        // readers can find them without digging through cards.
+        // Site-wide affiliate links & promo codes, listed under the grid.
         $show_affiliates = filter_var( $atts['affiliates'], FILTER_VALIDATE_BOOLEAN );
         $affiliates      = $show_affiliates ? RAG_Affiliates::get_all() : array();
 
@@ -82,12 +81,8 @@ class RAG_Shortcode {
                 </div>
             <?php endif; ?>
 
-            <?php if ( ! empty( $affiliates ) ) : ?>
-                <?php if ( 'full' === $atts['affiliates_layout'] ) : ?>
-                    <?php echo RAG_Affiliates::render_panel( $affiliates, $atts['affiliates_title'], $atts['affiliates_subtitle'] ); ?>
-                <?php else : ?>
-                    <?php echo RAG_Affiliates::render_compact_panel( $affiliates ); ?>
-                <?php endif; ?>
+            <?php if ( ! empty( $affiliates ) && 'full' === $atts['affiliates_layout'] ) : ?>
+                <?php echo RAG_Affiliates::render_panel( $affiliates, $atts['affiliates_title'], $atts['affiliates_subtitle'] ); ?>
             <?php endif; ?>
 
             <?php
@@ -227,6 +222,20 @@ class RAG_Shortcode {
             <?php endif; ?>
 
             <?php echo self::render_shop_links( $shop_ids ); ?>
+
+            <?php
+            // Partner store codes, closed, under the grid. Stores already in
+            // the "More on …" line (Amazon) are left out.
+            if ( ! empty( $affiliates ) && 'full' !== $atts['affiliates_layout'] ) {
+                $shop_vendors = array_map( 'strtolower', array_filter( array_map( function ( $id ) {
+                    return (string) get_post_meta( $id, '_rag_vendor', true );
+                }, $shop_ids ) ) );
+                $stores       = array_values( array_filter( $affiliates, function ( $item ) use ( $shop_vendors ) {
+                    return ! in_array( strtolower( $item['name'] ), $shop_vendors, true );
+                } ) );
+                echo RAG_Affiliates::render_store_list( $stores );
+            }
+            ?>
 
         </div>
         <?php

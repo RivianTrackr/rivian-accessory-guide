@@ -421,35 +421,42 @@ white-space: nowrap;
     }
 }
 
-/* --- One-line affiliate panel (above the accessory grid) --- */
-.rag-affiliates.is-compact {
-    padding: 12px 12px 12px 20px;
-    border-color: var(--rag-border);
+/* --- Partner store codes, closed, under the grid. An open list:
+   hairlines between rows, no boxes, nothing cut off. --- */
+.rag-stores {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rag-border);
 }
 
-.rag-affiliates-bar {
+.rag-stores-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 16px;
 }
 
-.rag-affiliates.is-compact .rag-affiliates-title {
-    display: block;
-    font-size: 15px;
+.rag-stores-heading {
+    min-width: 0;
+}
+
+.rag-container .rag-stores-title {
+    margin: 0;
+    font-size: 18px;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.35;
     color: var(--rag-text-heading);
 }
 
-.rag-affiliates.is-compact .rag-affiliates-subtitle {
-    margin-top: 2px;
-    font-size: 13px;
-    line-height: 1.45;
+.rag-stores-text {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--rag-text-secondary);
 }
 
-.rag-affiliates-shared-code {
-    font-family: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+.rag-stores-shared-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     color: var(--rag-text-heading);
 }
 
@@ -490,16 +497,107 @@ white-space: nowrap;
     transform: rotate(180deg);
 }
 
-.rag-affiliates-toggle-short {
+.rag-store-list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 40px;
+}
+
+.rag-store-list[hidden] {
     display: none;
 }
 
-.rag-affiliates.is-compact .rag-affiliate-list {
-    margin-top: 12px;
+.rag-store {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--rag-border);
 }
 
-.rag-affiliates.is-compact .rag-affiliate-list[hidden] {
-    display: none;
+.rag-store-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.rag-store-name {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--rag-text-heading);
+}
+
+.rag-store-note {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--rag-text-secondary);
+}
+
+.rag-store-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rag-store-shop {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--rag-text-heading);
+    border: 1px solid var(--rag-control);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.rag-store-shop:hover {
+    background: var(--rag-bg-hover);
+    color: var(--rag-text-heading);
+    text-decoration: none;
+}
+
+.rag-store-shop:focus-visible {
+    outline: 2px solid var(--rag-focus);
+    outline-offset: 2px;
+}
+
+.rag-store-shop svg {
+    color: var(--rag-text-secondary);
+}
+
+@media (min-width: 900px) {
+    .rag-store-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .rag-stores-bar {
+        align-items: flex-start;
+    }
+}
+
+/* Small phones: the code and Shop drop under the name. */
+@media (max-width: 440px) {
+    .rag-store {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rag-store-actions .rag-affiliate-code {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
 }
 
 /* --- Search field: the same field as the tire guide search (filled,
@@ -1081,17 +1179,6 @@ a.rag-card:hover .rag-card-buy {
         margin-top: 10px;
     }
 
-    .rag-affiliates.is-compact {
-        padding: 12px 12px 12px 16px;
-    }
-
-    .rag-affiliates-toggle-label {
-        display: none;
-    }
-
-    .rag-affiliates-toggle-short {
-        display: inline;
-    }
 }
 
 @media (max-width: 480px) {
