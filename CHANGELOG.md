@@ -2,6 +2,12 @@
 
 All notable changes to the Rivian Accessory Guide plugin.
 
+## 1.15.2 - 2026-12-29
+
+### Changed
+- Sort matches the tire guide's: the down arrow is larger and easier to see, and the box border goes gray on hover instead of gold.
+- The accessory count uses the same font as the word next to it.
+
 ## 1.15.1 - 2026-12-29
 
 ### Fixed
